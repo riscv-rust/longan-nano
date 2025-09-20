@@ -59,6 +59,7 @@ fn main() -> ! {
 fn TIMER1() {
     unsafe {
         if let Some(timer1) = G_TIMER1.as_mut() {
+            // If the interrupt flag is not cleared, the interrupt will get issued again immediately.
             timer1.clear_update_interrupt_flag();
         }
         if let Some(led) = R_LED.as_mut() {
