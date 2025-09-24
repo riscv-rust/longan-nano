@@ -20,9 +20,24 @@
 rustup target add riscv32imac-unknown-none-elf
 ```
 
+Either:
+
 - RISC-V toolchain ([e.g. from SiFive](https://static.dev.sifive.com/dev-tools/riscv64-unknown-elf-gcc-8.1.0-2019.01.0-x86_64-linux-ubuntu14.tar.gz))
 
-One of:
+or install prebuilt toolchain (easier):
+
+For Ubuntu/Debian:
+```
+sudo apt-get install gcc-riscv64-unknown-elf
+```
+
+For Fedora:
+
+```
+sudo dnf install binutils-riscv64-linux-gnu
+```
+
+For flashing, one of:
 
 - [dfu-util](http://dfu-util.sourceforge.net/)
 - [openocd for GD32VF103](https://github.com/riscv-mcu/riscv-openocd)
@@ -30,13 +45,6 @@ One of:
 - [stm32flash](https://sourceforge.net/projects/stm32flash/)
 
 When using `dfu-util`, the RISC-V toolchain is not necessary. Only `rust-objcopy` from [cargo-binutils](https://github.com/rust-embedded/cargo-binutils) is needed.
-
-Option B - Install prebuilt toolchain (easier):
-
-For Ubuntu/Debian:
-```
-sudo apt-get install gcc-riscv64-unknown-elf
-```
 
 ### Building 
 
